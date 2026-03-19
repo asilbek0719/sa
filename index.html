@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Philosophy Universe</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  color: white;
+}
+
+/* HEADER */
+h1 {
+  text-align: center;
+  padding: 30px;
+  font-size: 40px;
+  background: linear-gradient(to right, gold, white);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* GRID */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 25px;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 0 30px gold;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  opacity: 0.7;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.9);
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  margin: 50px auto;
+  padding: 40px;
+  width: 80%;
+  border-radius: 15px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.7);
+}
+
+.modal img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.close {
+  float: right;
+  font-size: 25px;
+  cursor: pointer;
+  color: red;
+}
+
+/* SCROLL BAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: gold;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Philosophy Universe</h1>
+
+<div class="cards">
+
+<div class="card" onclick="openModal('socrates')">
+  <h3>Socrates</h3>
+  <p>Master of questioning</p>
+</div>
+
+<div class="card" onclick="openModal('plato')">
+  <h3>Plato</h3>
+  <p>Theory of Forms</p>
+</div>
+
+<div class="card" onclick="openModal('nietzsche')">
+  <h3>Nietzsche</h3>
+  <p>Create your own meaning</p>
+</div>
+
+<div class="card" onclick="openModal('aristotle')">
+  <h3>Aristotle</h3>
+  <p>Balance is everything</p>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">✖</span>
+    <h2 id="title"></h2>
+    <img id="image">
+    <p id="text"></p>
+  </div>
+</div>
+
+<script>
+const data = {
+
+socrates: {
+title: "Socrates",
+img: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg",
+text: `Socrates was one of the greatest philosophers in history.
+
+He believed:
+"Real wisdom is knowing you know nothing."
+
+He spent his life asking deep questions about truth, justice, and life.
+
+He was sentenced to death but stayed true to his beliefs.
+
+Socrates (470–399 BC)
+
+Overview:
+Socrates was a classical Greek philosopher credited as one of the founders of Western philosophy. He lived in Athens and never wrote down his ideas; what we know about him comes mainly from his students, like Plato and Xenophon.
+
+Philosophical Method:
+
+Socrates is famous for the Socratic Method, a form of cooperative dialogue where he asked probing questions to stimulate critical thinking and illuminate ideas.
+
+His method encouraged people to examine their own beliefs, assumptions, and morals.
+
+Core Beliefs:
+
+“The unexamined life is not worth living.”
+
+He believed that self-reflection and understanding one’s own life were essential to human fulfillment.
+
+Knowledge and Virtue:
+
+Socrates believed knowledge and virtue are deeply connected; to know the good is to do the good.
+
+Moral Philosophy:
+
+He emphasized ethics and the pursuit of virtue rather than material wealth or power.
+
+Life and Death:
+
+Socrates openly challenged the political and moral status quo in Athens.
+
+In 399 BC, he was tried and sentenced to death for “corrupting the youth” and “impiety.”
+
+He accepted the sentence calmly, drinking hemlock, becoming a symbol of integrity and commitment to principles.
+
+Legacy:
+
+Socrates profoundly influenced Western thought, inspiring philosophers like Plato and Aristotle.
+
+He is remembered not for written works but for his method of inquiry, ethical focus, and dedication to truth.
+
+Fun Fact:
+
+He often wandered the streets of Athens asking questions to anyone who would engage, famously challenging people to think critically about their lives.`
+},
+
+plato: {
+title: "Plato",
+img: "https://upload.wikimedia.org/wikipedia/commons/8/88/Plato_Silanion_Musei_Capitolini_MC1377.jpg",
+text: `Plato believed reality is deeper than what we see.
+
+Theory of Forms:
+Perfect world exists beyond this one.
+
+Plato (427–347 BC)
+
+Overview:
+Plato was a Greek philosopher, student of Socrates, and teacher of Aristotle. He is one of the most influential figures in Western philosophy, famous for his writings in the form of dialogues, where Socrates is often the main character. He also founded the Academy in Athens, one of the earliest institutions of higher learning in the Western world.
+
+Philosophical Contributions:
+
+Theory of Forms:
+
+Plato argued that the physical world we perceive is only a shadow of the true reality, which consists of eternal, perfect “Forms” or “Ideas.”
+
+For example, all physical chairs are imperfect copies of the ideal “Form of Chair.”
+
+Ethics and Justice:
+
+Plato explored morality and justice in works like The Republic.
+
+He envisioned an ideal society where rulers, the “philosopher-kings,” govern based on wisdom rather than power.
+
+Epistemology (Theory of Knowledge):
+
+Plato distinguished between belief/opinion and true knowledge.
+
+Only through reason and intellectual insight could one access the Forms and attain knowledge.
+
+Political Philosophy:
+
+Plato emphasized the importance of education and the cultivation of virtues in citizens.
+
+He believed that a society governed by the wise would achieve harmony and justice.
+
+Legacy:
+
+Plato’s writings laid the foundations for Western philosophy, science, and political thought.
+
+His Academy lasted for centuries, shaping countless philosophers, including Aristotle.
+
+His dialogues remain central texts in philosophy courses worldwide.
+
+Fun Fact:
+
+Plato’s most famous student, Aristotle, often disagreed with him, especially on the existence of Forms, leading to a rich philosophical debate that still influences thought today.`
+},
+
+nietzsche: {
+title: "Nietzsche",
+img: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Nietzsche187a.jpg",
+text: `Nietzsche said:
+"God is dead"
+
+Meaning: old values are gone.
+
+Friedrich Nietzsche (1844–1900)
+
+Overview:
+Friedrich Nietzsche was a German philosopher, cultural critic, and poet. He is known for his bold, provocative ideas that challenged traditional morality, religion, and societal norms. Nietzsche’s work laid the foundations for existentialism, postmodernism, and modern philosophical thought.
+
+Philosophical Contributions:
+
+“God is dead”:
+
+Nietzsche famously proclaimed, “God is dead.”
+
+This statement reflects his belief that traditional religious and moral frameworks were losing power in modern society. Humanity could no longer rely on divine authority to provide meaning or values.
+
+The Will to Power:
+
+Nietzsche argued that the fundamental driving force in humans is not survival or pleasure, but a “will to power” — the desire to assert oneself, create, and overcome challenges.
+
+The Übermensch (Overman/Superman):
+
+Nietzsche envisioned the Übermensch as an individual who rises above conventional morality and societal norms to create their own values.
+
+The Übermensch embraces life fully, including suffering and challenges, and shapes their own meaning in an otherwise meaningless world.
+
+Critique of Morality:
+
+Nietzsche criticized traditional morality, especially Christian ethics, for promoting weakness, conformity, and resentment (he called it “slave morality”).
+
+He advocated for “master morality”, which celebrates strength, creativity, and individual excellence.
+
+Eternal Recurrence:
+
+Nietzsche proposed the idea that life may repeat infinitely in the exact same way.
+
+This concept encourages people to live authentically, embracing every moment as if it would recur eternally.
+
+Legacy:
+
+Nietzsche’s writings influenced existentialism (Sartre, Camus), psychology (Freud, Jung), literature, and modern philosophy.
+
+Though controversial, his ideas inspire self-reflection, creativity, and questioning of norms.
+
+His bold style combines philosophy with aphorism, poetry, and critique of culture.
+
+Fun Fact:
+
+Nietzsche worked as a classical philologist before fully devoting himself to philosophy.
+
+Despite his later fame, he suffered from mental illness in his later years and spent the last decade of his life incapacitated.`
+},
+
+aristotle: {
+title: "Aristotle",
+img: "https://upload.wikimedia.org/wikipedia/commons/1/1b/Aristotle_Altemps_Inv8575.jpg",
+text: `Aristotle believed in balance.
+
+Golden Mean:
+Not too much, not too little.
+
+Aristotle (384–322 BC)
+
+Overview:
+Aristotle was a Greek philosopher and polymath, a student of Plato, and the tutor of Alexander the Great. Unlike Plato, who focused on abstract ideas, Aristotle emphasized observation, logic, and studying the natural world. He made foundational contributions to philosophy, science, ethics, politics, and logic.
+
+Philosophical Contributions:
+
+Logic and Reasoning:
+
+Aristotle is known as the “father of logic.”
+
+He developed syllogistic reasoning, a system to analyze arguments systematically.
+
+His work Organon was used for centuries as the foundation of logical thought.
+
+Ethics and the Good Life:
+
+Aristotle’s ethical theory is called virtue ethics.
+
+He believed the purpose of human life (telos) is to achieve eudaimonia — often translated as “happiness” or “flourishing.”
+
+Happiness comes from living a life of virtue and finding a Golden Mean — avoiding extremes in behavior.
+
+Politics:
+
+Aristotle saw humans as “political animals”, naturally inclined to live in communities.
+
+He studied various forms of government and emphasized balanced governance for a stable society.
+
+Metaphysics and Science:
+
+Aristotle introduced the concept of causes: material, formal, efficient, and final — explaining why things exist or happen.
+
+He studied biology, physics, astronomy, and psychology, often through careful observation and classification.
+
+Influence on Western Thought:
+
+Aristotle’s works shaped philosophy for centuries, influencing medieval scholars, Islamic philosophers, and Renaissance thinkers.
+
+His ideas laid the groundwork for modern science, ethics, and political theory.
+
+Fun Fact:
+
+Aristotle tutored Alexander the Great, one of history’s most famous conquerors, teaching him philosophy, science, and ethics.
+
+Unlike Plato, Aristotle believed that knowledge comes from experience, not just reasoning about abstract ideals.`
+}
+
+};
+
+function openModal(name) {
+  document.getElementById("title").innerText = data[name].title;
+  document.getElementById("text").innerText = data[name].text;
+  document.getElementById("image").src = data[name].img;
+  document.getElementById("modal").style.display = "block";
+}
+
+function closeModal() {
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
