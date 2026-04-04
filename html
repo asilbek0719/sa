@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socrates AI | The Wisdom Odyssey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:italic,wght@300;600;700&family=Inter:wght@300;400;600&display=swap');
+        
+        :root {
+            --ancient-gold: #c5a059;
+            --deep-obsidian: #05070a;
+            --marble-white: #f8f5f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--deep-obsidian); 
+            color: var(--marble-white);
+            overflow-x: hidden;
+        }
+
+        .cinzel { font-family: 'Cinzel', serif; }
+        .garamond { font-family: 'Cormorant+Garamond', serif; }
+
+        /* Experience Bar Animation */
+        .xp-glow {
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.4);
+            transition: width 1s ease-in-out;
+        }
+
+        /* Perspective Cards */
+        .perspective-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            transition: transform 0.6s;
+        }
+        .perspective-card:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+
+        /* Oracle Pulse */
+        .oracle-pulse {
+            animation: pulse-gold 4s infinite;
+        }
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(197, 160, 89, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            background: rgba(197, 160, 89, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rise 20s infinite linear;
+        }
+        @keyframes rise {
+            from { transform: translateY(100vh) scale(0); opacity: 0; }
+            to { transform: translateY(-10vh) scale(1); opacity: 0.5; }
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav-link.active {
+            color: var(--ancient-gold);
+            border-bottom: 2px solid var(--ancient-gold);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Ambient Particles -->
+    <div id="particles-container" class="fixed inset-0 z-0"></div>
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md border-b border-white/5 px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-ancient-gold rounded-full flex items-center justify-center text-black font-black">S</div>
+            <span class="cinzel text-xl tracking-widest font-bold">SOCRATES <span class="text-ancient-gold">AI</span></span>
+        </div>
+        
+        <div class="hidden md:flex gap-8">
+            <button onclick="switchTab('odyssey', this)" class="nav-link active text-xs font-bold uppercase tracking-widest transition">The Odyssey</button>
+            <button onclick="switchTab('oracle', this)" class="nav-link text-xs font-bold uppercase tracking-widest transition">The Oracle</button>
+            <button onclick="switchTab('library', this)" class="nav-link text-xs font-bold uppercase tracking-widest transition">Grand Library</button>
+            <button onclick="switchTab('chamber', this)" class="nav-link text-xs font-bold uppercase tracking-widest transition">Socratic Chamber</button>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="text-right">
+                <p class="text-[9px] uppercase tracking-tighter opacity-50">Consciousness Level</p>
+                <p id="rank-display" class="text-[10px] font-bold text-ancient-gold uppercase">Shadow Dweller</p>
+            </div>
+            <div class="w-10 h-10 rounded-full border border-ancient-gold/30 flex items-center justify-center overflow-hidden">
+                <i class="fa-solid fa-user-ninja text-xs"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 relative z-10 p-6 md:p-12">
+        
+        <!-- SECTION: THE ODYSSEY (HOME) -->
+        <div id="odyssey" class="tab-content active">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Hero Card -->
+                    <div class="lg:col-span-2 relative h-[500px] rounded-[3rem] overflow-hidden group">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=1000" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:scale-110 transition duration-[3s]" alt="Ancient Statue">
+                        
+                        <div class="absolute bottom-12 left-12 right-12 z-20">
+                            <span class="text-ancient-gold text-xs font-bold uppercase tracking-[0.5em] mb-4 block">Stage I: Awakening</span>
+                            <h2 class="cinzel text-5xl md:text-7xl font-black mb-6 leading-tight">Master the Art <br> of <span class="italic text-ancient-gold">Thinking</span></h2>
+                            <p class="garamond text-xl text-white/70 max-w-xl mb-8 italic">"To find yourself, think for yourself." Experience the digital reincarnation of the father of Western philosophy.</p>
+                            <button onclick="switchTab('chamber', null)" class="bg-ancient-gold text-black px-10 py-4 rounded-full font-black text-xs uppercase tracking-widest hover:bg-white transition shadow-2xl">Enter the Chamber</button>
+                        </div>
+                    </div>
+
+                    <!-- Side Stats & Wisdom -->
+                    <div class="flex flex-col gap-6">
+                        <div class="bg-white/5 p-8 rounded-[2.5rem] border border-white/5">
+                            <h4 class="cinzel text-sm text-ancient-gold mb-6">Your Progress</h4>
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between text-[10px] uppercase font-bold mb-2"><span>Reasoning</span> <span>65%</span></div>
+                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full w-[65%] bg-ancient-gold xp-glow"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] uppercase font-bold mb-2"><span>Stoicism</span> <span>30%</span></div>
+                                    <div class="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+                                        <div class="h-full w-[30%] bg-blue-400"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-ancient-gold p-8 rounded-[2.5rem] text-black">
+                            <p class="text-[10px] uppercase font-black tracking-widest opacity-60 mb-4">Oracle's Note</p>
+                            <h3 class="garamond text-2xl font-bold leading-tight italic">"He who is not a double-faced hypocrite is either a god or a corpse."</h3>
+                            <p class="mt-4 text-xs font-bold">— Friedrich Nietzsche</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Path -->
+                <div class="mt-20 grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="perspective-card bg-white/5 p-10 rounded-[2rem] border border-white/5 hover:border-ancient-gold/30 transition">
+                        <i class="fa-solid fa-masks-theater text-3xl text-ancient-gold mb-8"></i>
+                        <h4 class="cinzel font-bold mb-4">Existentialism</h4>
+                        <p class="text-xs text-white/50 leading-relaxed">Does life have an inherent meaning, or is it our duty to create one?</p>
+                    </div>
+                    <div class="perspective-card bg-white/5 p-10 rounded-[2rem] border border-white/5 hover:border-ancient-gold/30 transition">
+                        <i class="fa-solid fa-wind text-3xl text-ancient-gold mb-8"></i>
+                        <h4 class="cinzel font-bold mb-4">Stoicism</h4>
+                        <p class="text-xs text-white/50 leading-relaxed">Control your internal world, for the external world is out of your hands.</p>
+                    </div>
+                    <div class="perspective-card bg-white/5 p-10 rounded-[2rem] border border-white/5 hover:border-ancient-gold/30 transition">
+                        <i class="fa-solid fa-sun text-3xl text-ancient-gold mb-8"></i>
+                        <h4 class="cinzel font-bold mb-4">Idealism</h4>
+                        <p class="text-xs text-white/50 leading-relaxed">Is the material world real, or just a projection of our collective minds?</p>
+                    </div>
+                    <div class="perspective-card bg-white/5 p-10 rounded-[2rem] border border-white/5 hover:border-ancient-gold/30 transition">
+                        <i class="fa-solid fa-scale-balanced text-3xl text-ancient-gold mb-8"></i>
+                        <h4 class="cinzel font-bold mb-4">Nihilism</h4>
+                        <p class="text-xs text-white/50 leading-relaxed">If nothing matters, then you are truly free to do anything.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: THE ORACLE (DILEMMAS) -->
+        <div id="oracle" class="tab-content">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="oracle-pulse w-24 h-24 bg-ancient-gold/10 border border-ancient-gold/40 rounded-full flex items-center justify-center mx-auto mb-10">
+                    <i class="fa-solid fa-eye text-3xl text-ancient-gold"></i>
+                </div>
+                <h2 class="cinzel text-4xl font-bold mb-6">The Oracle's Dilemma</h2>
+                <p class="garamond text-2xl text-white/60 italic mb-12" id="dilemma-text">"You see a runaway trolley moving toward five people tied to the tracks. You can pull a lever to switch it to another track where only one person is tied. Do you pull it?"</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <button onclick="resolveDilemma('utilitarian')" class="p-8 border border-white/10 rounded-[2rem] hover:bg-white hover:text-black transition font-bold uppercase tracking-widest text-xs">Yes, save the five</button>
+                    <button onclick="resolveDilemma('deontologist')" class="p-8 border border-white/10 rounded-[2rem] hover:bg-white hover:text-black transition font-bold uppercase tracking-widest text-xs">No, do not interfere</button>
+                </div>
+                
+                <div id="dilemma-result" class="mt-12 hidden p-8 bg-ancient-gold/5 rounded-[2rem] border border-ancient-gold/20 animate-pulse">
+                    <h4 class="cinzel text-ancient-gold mb-4">The Verdict</h4>
+                    <p id="verdict-text" class="text-sm italic"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: CHAMBER (CHAT) -->
+        <div id="chamber" class="tab-content">
+            <div class="max-w-4xl mx-auto bg-white/[0.02] backdrop-blur-xl rounded-[3rem] border border-white/5 flex flex-col h-[650px]">
+                <div class="p-8 border-b border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-ancient-gold rounded-full flex items-center justify-center text-black"><i class="fa-solid fa-ghost"></i></div>
+                        <div>
+                            <h3 class="cinzel font-bold text-white tracking-widest">Digital Socrates</h3>
+                            <p class="text-[9px] text-ancient-gold uppercase font-black">Questioning the unquestionable</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+                        <span class="text-[10px] uppercase font-bold opacity-40">Dialogue Active</span>
+                    </div>
+                </div>
+
+                <div id="chat-messages" class="flex-1 p-10 overflow-y-auto space-y-8">
+                    <div class="bg-white/5 p-8 rounded-[2.5rem] rounded-tl-none border border-white/5 max-w-[85%] garamond text-xl italic text-white/80">
+                        "Welcome, traveler. They say I am the wisest man in Athens, but only because I know that I know nothing. What belief of yours shall we dismantle today?"
+                    </div>
+                </div>
+
+                <div class="p-8 border-t border-white/5 flex gap-4 bg-black/20">
+                    <input type="text" id="chat-input" placeholder="Argue with the master..." class="flex-1 bg-white/5 border border-white/10 rounded-full px-8 py-4 outline-none focus:border-ancient-gold/50 transition">
+                    <button onclick="sendDialogue()" class="w-14 h-14 bg-ancient-gold text-black rounded-full flex items-center justify-center hover:scale-110 transition shadow-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: LIBRARY -->
+        <div id="library" class="tab-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white/5 p-10 rounded-[3rem] border border-white/5 group hover:bg-ancient-gold transition duration-500">
+                    <span class="text-[10px] font-bold uppercase opacity-40 group-hover:text-black">The Republic</span>
+                    <h4 class="cinzel text-2xl font-bold my-4 group-hover:text-black">Plato's Ideal State</h4>
+                    <p class="text-xs text-white/50 group-hover:text-black/70 mb-8">An exploration of justice, the soul, and the philosopher-king.</p>
+                    <button class="text-ancient-gold group-hover:text-black font-black text-[10px] uppercase tracking-widest">Read Essence <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                <div class="bg-white/5 p-10 rounded-[3rem] border border-white/5 group hover:bg-ancient-gold transition duration-500">
+                    <span class="text-[10px] font-bold uppercase opacity-40 group-hover:text-black">Meditations</span>
+                    <h4 class="cinzel text-2xl font-bold my-4 group-hover:text-black">Marcus Aurelius</h4>
+                    <p class="text-xs text-white/50 group-hover:text-black/70 mb-8">Private notes on how to maintain inner peace amidst imperial chaos.</p>
+                    <button class="text-ancient-gold group-hover:text-black font-black text-[10px] uppercase tracking-widest">Read Essence <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+                <div class="bg-white/5 p-10 rounded-[3rem] border border-white/5 group hover:bg-ancient-gold transition duration-500">
+                    <span class="text-[10px] font-bold uppercase opacity-40 group-hover:text-black">Beyond Good and Evil</span>
+                    <h4 class="cinzel text-2xl font-bold my-4 group-hover:text-black">Friedrich Nietzsche</h4>
+                    <p class="text-xs text-white/50 group-hover:text-black/70 mb-8">A brutal critique of traditional morality and modern religion.</p>
+                    <button class="text-ancient-gold group-hover:text-black font-black text-[10px] uppercase tracking-widest">Read Essence <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="p-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 relative z-10">
+        <p class="text-[9px] uppercase tracking-[0.5em] opacity-30">© 2024 The Digital Academy of Athens</p>
+        <div class="flex gap-6 text-ancient-gold opacity-50">
+            <i class="fa-brands fa-instagram hover:opacity-100 cursor-pointer"></i>
+            <i class="fa-brands fa-x-twitter hover:opacity-100 cursor-pointer"></i>
+            <i class="fa-brands fa-discord hover:opacity-100 cursor-pointer"></i>
+        </div>
+    </footer>
+
+    <script>
+        // --- Tab Switching Logic ---
+        function switchTab(id, btn) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const target = document.getElementById(id);
+            if(target) target.classList.add('active');
+
+            if(btn) {
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                btn.classList.add('active');
+            }
+        }
+
+        // --- Consciousness Level Tracker ---
+        let xp = 0;
+        const ranks = ["Shadow Dweller", "Curious Seeker", "Doubtful Thinker", "Reasoning Apprentice", "Stoic Initiate", "Enlightened Sage"];
+        
+        function gainXp(amount) {
+            xp += amount;
+            const rankIndex = Math.min(Math.floor(xp / 100), ranks.length - 1);
+            document.getElementById('rank-display').innerText = ranks[rankIndex];
+            
+            // Visual feedback
+            const xpBar = document.querySelector('.xp-glow');
+            if(xpBar) xpBar.style.width = (xp % 100) + "%";
+        }
+
+        // --- Dilemma Resolver ---
+        function resolveDilemma(type) {
+            const resultBox = document.getElementById('dilemma-result');
+            const verdict = document.getElementById('verdict-text');
+            resultBox.classList.remove('hidden');
+            
+            if(type === 'utilitarian') {
+                verdict.innerText = "You chose the Utilitarian path: 'The greatest good for the greatest number.' You value efficiency over absolute rules. John Stuart Mill would be proud.";
+            } else {
+                verdict.innerText = "You chose the Deontological path: 'Duty over consequences.' You refuse to play God, believing that killing even one is inherently wrong. Immanuel Kant nods in approval.";
+            }
+            gainXp(25);
+        }
+
+        // --- Dialogue (Chat) Logic ---
+        async function sendDialogue() {
+            const input = document.getElementById('chat-input');
+            const box = document.getElementById('chat-messages');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            // User Message
+            const uDiv = document.createElement('div');
+            uDiv.className = "bg-white/10 p-6 rounded-[2rem] rounded-tr-none self-end ml-auto max-w-[80%] font-bold text-xs uppercase tracking-widest text-white/80 border border-white/5";
+            uDiv.innerText = msg;
+            box.appendChild(uDiv);
+            input.value = '';
+
+            // AI Placeholder
+            const aDiv = document.createElement('div');
+            aDiv.className = "bg-ancient-gold/5 p-8 rounded-[2.5rem] rounded-tl-none border border-ancient-gold/10 max-w-[85%] garamond text-xl italic text-ancient-gold/80 animate-pulse";
+            aDiv.innerText = "The Sage is contemplating...";
+            box.appendChild(aDiv);
+            box.scrollTop = box.scrollHeight;
+
+            const apiKey = ""; // Built-in empty key
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: msg }] }],
+                        systemInstruction: { parts: [{ text: "You are Socrates. Respond in English. Use the Socratic Method (question everything the user says). Be intellectual, slightly ironic, and incredibly deep. End every message with a challenging question about the user's core assumptions." }] }
+                    })
+                });
+                const data = await response.json();
+                aDiv.classList.remove('animate-pulse');
+                aDiv.innerText = data.candidates[0].content.parts[0].text;
+                gainXp(15);
+            } catch (e) {
+                aDiv.innerText = "Even I cannot speak when the heavens are silent. Try again, seeker.";
+            }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // --- Particles Background ---
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            for(let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.width = p.style.height = (Math.random() * 5 + 2) + 'px';
+                p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(p);
+            }
+        }
+
+        window.onload = () => {
+            createParticles();
+            document.getElementById('chat-input').addEventListener('keypress', (e) => { if(e.key === 'Enter') sendDialogue(); });
+        };
+    </script>
+</body>
+</html>
